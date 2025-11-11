@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="author" content="My Name" />
+
+    <title>Chameleon Hash Identity Management</title>
+  </head>
+  <body>
+    <h1>Chameleon Hash Identity Management</h1>
+    <button id="connectButton" onclick="">Connect with Metamask</button>
+    <p>Connected with MetaMask account:</p>
+    <p id="userWallet" class="text-lg text-gray-600 my-2"></p>
+
+    <h3>Hashing m and r (Issuer Section)</h3>
+    <input type="text" id="messageInput1" placeholder="Message1" required />
+    <input type="text" id="nonceInput1" placeholder="Nonce1" required />
+    <button type="button" id="hashButton1">Hash1</button>
+    <p id="hash1">Hash1:</p>
+    <p id="chamHash1">Cham Hash 1:</p>
+    <input type="text" id="messageInput2" placeholder="Message2" required />
+    <input type="text" id="nonceInput2" placeholder="Nonce2" required />
+    <button type="button" id="hashButton2">Hash2</button><br />
+    <p id="hash2">Hash2:</p>
+    <input type="text" id="messageInput3" placeholder="Message3" required />
+    <input type="text" id="nonceInput3" placeholder="Nonce3" required />
+    <button type="button" id="hashButton3">Hash3</button><br />
+    <p id="hash3">Hash3:</p>
+
+    <button type="button" id="chamHashAllButton">Cham Hash All</button><br />
+    <p>ChamHash All:</p>
+    <p id="chamHashAll">=></p>
+    <p>TimeStamp of the commitment:</p>
+    <p id="ts1BigIntOutput">=></p>
+    <button id="storeChamHashButton">StoreHash</button><br />
+
+    <h3>Client Showing Credentials (Client Section)</h3>
+    <button id="getPrimeButton">get rPrime</button>
+    <p id="rPrimeOutput"></p>
+    <input type="text" id="messageInput1Prime" placeholder="Message1Prime" required />
+    <input type="text" id="nonceInput1Prime" placeholder="Nonce1Prime" required />
+    <button type="button" id="showHashPrimeButton">Hash Prime</button>
+    <p id="hashPrime">Hash Prime:</p>
+    <p id="chamHashPrime">ChamHashPrime:</p>
+    <p id="hash2second">HASH OF m2 and r2:</p>
+    <p id="hash3second">HASH OF m3 and r3:</p>
+    <p>TimeStamp of the commitment:</p>
+    <p id="ts2BigIntOutput">=></p>
+    <button type="button" id="showFinalHashPrimeButton">CHAM HASH OF ALL 4 POINTS ABOVE</button>
+    <p id="clientChamHash">CHAM HASH OF ALL ABOVE</p>
+
+    <h3>Verification (Verifier Section)</h3>
+
+    <input type="text" id="verifyMessageInput" placeholder="Verify Message" required />
+    <input type="text" id="verifyNonceInput" placeholder="Verify Nonce" required />
+    <button type="button" id="verifyHashButton">Calculate Hash</button>
+
+    <p id="verifyClientsHash">Verifier calculates HASH of m1 and r1 that were provided by the client above:</p>
+    <p>
+      HASH of m2 and r2 provided by client:
+      <input type="text" id="plainHash2Input" placeholder="Plain hash of m2 and r2 from client" required />
+    </p>
+
+    <p>
+      HASH of m3 and r3 provided by client:
+      <input type="text" id="plainHash3Input" placeholder="Plain hash of m3 and r3 from client" required />
+    </p>
+    <p>
+      TimeStamp of the commitment provided by the client:
+      <input type="text" id="ts1Input" placeholder="TimeStamp of the commitment from client" required />
+    </p>
+    <button type="button" id="verificationOfChamHashButton">VERIFY CHAM HASH OF ALL POINTS ABOVE</button>
+    <p id="verificationChamHashResult">VERIFY CHAM HASH OF ALL POINTS ABOVE</p>
+
+    <button id="getChamHashFromChainButton">Get Cham Hash From Chain</button>
+    <p id="retrieveChamHashFromChain">Cham Hash retrieved from chain</p>
+
+    <script src="ethers.umd.min.js"></script>
+    <script src="constants.js"></script>
+    <script src="metamask.js"></script>
+    <script src="chameleonHash.js"></script>
+    <script src="index.js"></script>
+  </body>
+</html>
